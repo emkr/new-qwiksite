@@ -1,0 +1,105 @@
+<module id="hero" label="Hero" description="A studio hero with editable slides, navigation, and transitions."
+  styles="heading-font body-font text-color" background-default="#192a26" spacing hide-inactive-spacing="dots arrows"
+  desktop-spacing="padding=28 controls=12" tablet-spacing="padding=16 controls=10" mobile-spacing="padding=0 controls=8">
+  <repeater name="slides" label="Slides" row-title="headline" item-label="Slide"
+    row-colors="slide-background slide-text-color" single-open stack-fields reorderable duplicable>
+    <field name="headline" label="Headline" default="Make something that lasts." alignable></field>
+    <field name="description" label="Description" type="textarea" default="Come work with clay in a studio built for taking your time." alignable></field>
+    <field name="photo" label="Slide image" type="image" default="preview-media/studio-throwing.webp"
+      default-title="Ceramicist at the wheel" default-alt="A ceramicist shaping a clay vessel on a pottery wheel"></field>
+    <field name="action" label="Slide link" type="link" default="https://example.com/sessions">
+      <choice value="https://example.com/sessions" label="Explore classes"></choice>
+      <choice value="https://example.com/studio" label="Visit the studio"></choice>
+      <choice value="https://example.com/membership" label="See memberships"></choice>
+    </field>
+    <field name="slide-background" label="Slide background" type="color" inherit-color></field>
+    <field name="slide-text-color" label="Slide text color" type="color" inherit-color></field>
+    <row></row>
+    <row>
+      <field name="headline" default="A place to get your hands dirty."></field>
+      <field name="description" default="Step inside the workshop, meet the team, and see where your first piece could take shape."></field>
+      <field name="photo" default="preview-media/studio-entrance.webp" default-title="Workshop entrance"
+        default-alt="The open blue doors of the ceramics workshop"></field>
+      <field name="action" default="https://example.com/studio"></field>
+    </row>
+    <row>
+      <field name="headline" default="Make room for a practice."></field>
+      <field name="description" default="Keep a project going at your own pace with shared tools, studio time, and a community of makers."></field>
+      <field name="photo" default="preview-media/studio-worktable.webp" default-title="Studio worktable"
+        default-alt="Ceramic pieces and tools laid out on a studio worktable"></field>
+      <field name="action" default="https://example.com/membership"></field>
+    </row>
+  </repeater>
+  <modulestyle id="split" label="Studio Split" preview="split" description="Side-by-side photo" transition="slide" duration="460" default></modulestyle>
+  <modulestyle id="immersive" label="Cinematic Cover" preview="cover" description="Full-bleed photo" transition="parallax" duration="620"></modulestyle>
+  <modulestyle id="editorial" label="Magazine Lead" preview="stack" description="Story above a wide photo" transition="reveal" duration="540"></modulestyle>
+  <modulestyle id="gallery" label="Gallery Frame" preview="image-first" description="Matted photo and caption" transition="gallery-dissolve" duration="560"></modulestyle>
+  <modulestyle id="poster" label="Workshop Poster" preview="poster" description="Large type, offset photo" transition="poster-sweep" duration="400"></modulestyle>
+  <settings-tab label="Slider settings">
+    <field-group label="Motion">
+      <field name="transition" label="Transition" type="select" default="style">
+        <choice value="style" label="Use style preset"></choice>
+        <choice value="slide" label="Slide"></choice>
+        <choice value="vertical" label="Vertical slide"></choice>
+        <choice value="fade" label="Crossfade"></choice>
+        <choice value="reveal" label="Wipe reveal"></choice>
+        <choice value="parallax" label="Parallax"></choice>
+        <choice value="zoom-in" label="Zoom in"></choice>
+        <choice value="zoom-out" label="Zoom out"></choice>
+        <choice value="blur" label="Blur dissolve"></choice>
+        <choice value="flip" label="3D flip"></choice>
+        <choice value="iris" label="Iris reveal"></choice>
+        <choice value="gallery-dissolve" label="Gallery dissolve"></choice>
+        <choice value="poster-sweep" label="Poster sweep"></choice>
+        <choice value="none" label="Instant"></choice>
+      </field>
+      <field name="duration" label="Duration (ms, 0 uses style preset)" type="range" min="0" max="800" step="20" default="0"></field>
+    </field-group>
+    <field name="gutter" label="Slide gutter (px)" type="range" min="0" max="64" step="2" default="12"></field>
+    <field-group label="Navigation">
+      <field-row>
+        <field name="arrows" label="Show arrows" type="true-false" default="true"></field>
+        <field name="dots" label="Show dots" type="true-false" default="true"></field>
+      </field-row>
+      <field name="arrow-style" label="Arrow style" type="button-group" presentation="style-picker" default="outline">
+        <choice value="solid" label="Solid"></choice>
+        <choice value="outline" label="Outline"></choice>
+        <choice value="bare" label="Arrow only"></choice>
+        <choice value="chevron" label="Chevrons"></choice>
+        <choice value="double-chevron" label="Double chevrons"></choice>
+      </field>
+      <field name="dot-style" label="Dot style" type="button-group" presentation="style-picker" default="round">
+        <choice value="round" label="Dots"></choice>
+        <choice value="dash" label="Dashes"></choice>
+        <choice value="ring" label="Rings"></choice>
+        <choice value="diamond" label="Diamonds"></choice>
+        <choice value="number" label="Slide numbers"></choice>
+      </field>
+    </field-group>
+  </settings-tab>
+  <template>
+    <section class="preview-surface preview-hero" data-carousel-surface data-module-style="{{ hero-style }}" aria-label="Studio hero" data-preview-padding="0 96">
+      <div class="hero-frame" data-spacing="{{ gutter }}">
+        <div class="hero-stage" data-carousel aria-label="Studio slides"
+          data-carousel-dots="{{ dots }}" data-carousel-arrows="{{ arrows }}"
+          data-carousel-motion="{{ transition }}" data-carousel-duration="{{ duration }}">
+          <article class="hero-slide" data-each="slides" data-carousel-slide
+            data-slide-background="{{ slide-background }}" data-slide-text-color="{{ slide-text-color }}">
+            <div class="hero-copy" data-carousel-parallax>
+              <h3 class="hero-title">{{ headline }}</h3>
+              <div class="hero-description" data-preview-gap="headline-to-description 0 64">{{ description }}</div>
+              <a class="hero-action" data-preview-gap="description-to-button 0 64" href="{{ action.url }}" target="{{ action.target }}">{{ action.title }}</a>
+            </div>
+            <img class="hero-image" data-carousel-media data-image="photo">
+          </article>
+        </div>
+        <div class="hero-controls" data-carousel-controls data-preview-gap="controls 0 48">
+          <div class="hero-navigation" data-preview-gap="divider 0 48" data-preview-layout-gap="navigation 0 48">
+            <div class="hero-dots" data-carousel-dots-list data-if="dots" data-dot-style="{{ dot-style }}" data-preview-layout-gap="dots 0 24"></div>
+            <div class="hero-arrows" data-carousel-arrows-list data-if="arrows" data-arrow-style="{{ arrow-style }}" data-preview-layout-gap="arrows 0 32"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+</module>

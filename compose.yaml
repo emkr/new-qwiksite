@@ -1,0 +1,38 @@
+name: qwiksites-starter
+
+services:
+  module-builder:
+    build:
+      context: .
+      dockerfile: apps/module-builder/Dockerfile
+      secrets:
+        - fontawesome_token
+    init: true
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./apps/module-builder:/workspace/apps/module-builder
+      - ./packages/modules:/workspace/packages/modules
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - workspace-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 1s
+      retries: 15
+
+volumes:
+  workspace-data:
+
+secrets:
+  fontawesome_token:
+    file: ./.fontawesome-token

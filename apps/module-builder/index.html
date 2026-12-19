@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QwikSites Module Builder</title>
+    <link rel="icon" href="data:,">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header id="preview-toolbar" class="preview-toolbar" aria-label="Page preview controls" hidden>
+      <div class="preview-devices" role="group" aria-label="Edit history">
+        <button id="workspace-undo" class="preview-device" type="button" aria-label="Undo" title="Undo" disabled></button>
+        <button id="workspace-redo" class="preview-device" type="button" aria-label="Redo" title="Redo" disabled></button>
+      </div>
+      <div id="preview-devices" class="preview-devices" role="group" aria-label="Preview width" hidden></div>
+      <button id="preview-all" class="preview-all" type="button" aria-controls="module-catalog" disabled></button>
+    </header>
+    <main class="catalog">
+      <p id="module-status" class="sr-only" role="status"></p>
+      <p id="save-status" class="sr-only" role="status"></p>
+      <div id="storage-notice" class="storage-notice" hidden>
+        <p id="storage-error" role="alert"></p>
+        <button id="retry-save" class="secondary-button" type="button" hidden>Retry save</button>
+      </div>
+      <div id="module-catalog" class="module-list"><p role="status">Loading module templates…</p></div>
+      <div id="module-toolbar" class="module-toolbar" hidden></div>
+    </main>
+    <div id="save-toasts" class="save-toasts" popover="manual" aria-hidden="true"></div>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<module id="event" label="Event schedule" description="Configure event dates, times, capacity, and registration details."
+  styles="heading-font body-font text-color" background-default="#edf0ff" spacing column-swap="image-first">
+  <tabs>
+    <tab label="Event">
+      <field name="title" label="Event name" default="Open studio evening" alignable></field>
+      <field-row>
+        <field name="date" label="Event date" type="date" default="2027-02-19"></field>
+        <field name="start" label="Start time" type="time" default="18:00"></field>
+      </field-row>
+      <field name="additional-dates" label="Additional dates" type="date-range"></field>
+      <field name="bring" label="What to bring" type="checkbox">
+        <choice value="apron" label="Apron" default></choice>
+        <choice value="notebook" label="Notebook"></choice>
+        <choice value="water" label="Water bottle" default></choice>
+      </field>
+      <field name="seats" label="Capacity" type="number" min="1" default="40"></field>
+    </tab>
+    <tab label="Registration">
+      <field-row>
+        <field name="registration-opens" label="Registration opens" type="datetime-local" default="2027-02-01T09:00"></field>
+        <field name="deadline" label="Registration closes" type="datetime-local" default="2027-02-18T17:00"></field>
+      </field-row>
+      <field name="signup" label="Registration link" type="link" default="https://example.com/registration">
+        <choice value="https://example.com/registration" label="Register"></choice>
+        <choice value="https://example.com/waitlist" label="Join the waitlist"></choice>
+      </field>
+    </tab>
+  </tabs>
+  <field name="photo" label="Image" type="image" default="preview-media/studio-worktable.webp"
+    default-title="Studio worktable" default-alt="Ceramic vessels, glaze samples, and tools on a studio worktable"></field>
+  <template>
+    <article class="preview-surface preview-photo-layout preview-event" data-preview-layout-gap="columns 0 48">
+      <img class="preview-photo" data-layout-column="image" data-image="photo">
+      <div class="preview-section-content" data-layout-column="text" data-preview-padding="12 88">
+        <p class="preview-date"><time datetime="{{ date }}">{{ date }}</time> · <time datetime="{{ start }}">{{ start }}</time></p>
+        <p class="preview-secondary" data-if="additional-dates">Additional dates · {{ additional-dates }}</p>
+        <p class="preview-secondary" data-if="bring" data-preview-gap="bring 4 32">Bring · {{ bring }}</p>
+        <h3 class="preview-title" data-preview-gap="headline 0 48">{{ title }}</h3>
+        <p class="preview-availability" data-preview-gap="availability 4 32">{{ seats }} seats available</p>
+        <dl class="preview-meta" data-preview-gap="registration-details 8 48">
+          <div><dt>Registration opens</dt><dd><time datetime="{{ registration-opens }}">{{ registration-opens }}</time></dd></div>
+          <div><dt>Registration closes</dt><dd><time datetime="{{ deadline }}">{{ deadline }}</time></dd></div>
+        </dl>
+        <a href="{{ signup.url }}" target="{{ signup.target }}" class="preview-cta" data-preview-gap="action 8 48">{{ signup.title }}</a>
+      </div>
+    </article>
+  </template>
+</module>

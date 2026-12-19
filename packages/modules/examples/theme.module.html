@@ -1,0 +1,29 @@
+<module id="theme" label="Theme settings" description="Explore a color input, slider, and style choices together."
+  styles="heading-font body-font text-color" background-default="#ffffff" spacing column-swap>
+  <field name="name" label="Theme name" default="Garden studio" alignable></field>
+  <field name="accent" label="Accent color" type="color" default="#4a4a4a"></field>
+  <field name="spacing" label="Spacing scale" type="range" min="4" max="40" step="4" default="16"></field>
+  <field name="density" label="Density" type="button-group" default="Comfortable">
+    <choice value="Compact" label="Compact"></choice>
+    <choice value="Comfortable" label="Comfortable"></choice>
+  </field>
+  <template>
+    <section class="preview-surface preview-split" data-preview-layout-gap="columns 8 64">
+      <div class="preview-section-content" data-preview-padding="12 88">
+        <h3 class="preview-title">{{ name }}</h3>
+        <dl class="preview-theme-values" data-preview-gap="settings 4 40" data-preview-layout-gap="theme-values 0 48">
+          <div data-layout-column="accent"><dt>Accent</dt><dd><code>{{ accent }}</code></dd></div>
+          <div data-layout-column="spacing"><dt>Spacing</dt><dd>{{ spacing }} px</dd></div>
+          <div data-layout-column="density"><dt>Density</dt><dd>{{ density }}</dd></div>
+        </dl>
+      </div>
+      <div class="preview-section-content" data-preview-padding="swatches-column 12 88">
+        <div class="preview-theme-sample" data-spacing="{{ spacing }}" data-density="{{ density }}" title="Theme swatches">
+          <span class="preview-swatch" data-swatch="{{ accent }}"></span>
+          <span class="preview-swatch" data-swatch="{{ accent }}"></span>
+          <span class="preview-swatch" data-swatch="{{ accent }}"></span>
+        </div>
+      </div>
+    </section>
+  </template>
+</module>

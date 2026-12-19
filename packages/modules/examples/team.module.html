@@ -1,0 +1,27 @@
+<module id="team" label="Team directory" description="Add and remove team members with their own contact fields."
+  styles="heading-font body-font text-color" background-default="#f0f2ff" spacing>
+  <field name="title" label="Section title" default="Meet the studio team" alignable></field>
+  <repeater name="members" label="Members" row-title="person" reorderable duplicable>
+    <field name="person" label="Full name" default="Sam Rivera"></field>
+    <field name="role" label="Role" type="select" default="Instructor">
+      <choice value="Instructor" label="Instructor"></choice>
+      <choice value="Coordinator" label="Coordinator"></choice>
+      <choice value="Volunteer" label="Volunteer"></choice>
+    </field>
+    <field name="email" label="Email" type="email" default="sam@example.com"></field>
+  </repeater>
+  <template>
+    <section class="preview-surface preview-team">
+      <div class="preview-section-content" data-preview-padding="12 88">
+        <h3 class="preview-title">{{ title }}</h3>
+        <ul data-if="members" class="preview-team-list" data-preview-gap="members 8 48" data-preview-layout-gap="member-rows 0 32">
+          <li data-each="members" class="preview-team-member">
+            <h4>{{ person }}</h4>
+            <p class="preview-secondary">{{ role }}</p>
+            <a href="mailto:{{ email }}" class="preview-link">{{ email }}</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </template>
+</module>

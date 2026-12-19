@@ -1,0 +1,27 @@
+<module id="pricing" label="Pricing plan" description="Try numeric pricing, billing choices, a toggle, and a benefits list."
+  styles="heading-font body-font text-color" background-default="#263ec9" spacing background-label="Plan background"
+  secondary-background-default="#f4d4c4" secondary-background-label="Benefits background">
+  <field name="plan" label="Plan name" default="Studio membership" alignable></field>
+  <field-row>
+    <field name="price" label="Price" type="number" min="0" step="0.01" default="24"></field>
+      <field name="period" label="Billing period" type="radio" default="month">
+      <choice value="month" label="Monthly"></choice>
+      <choice value="year" label="Yearly"></choice>
+    </field>
+  </field-row>
+  <field name="featured" label="Show recommendation" type="true-false" default="true"></field>
+  <field name="benefits" label="Benefits" type="textarea" format="bullets" default="Access to all studio resources"></field>
+  <template>
+    <article class="preview-surface preview-split preview-pricing" data-preview-layout-gap="columns 0 48">
+      <div class="preview-section-content" data-style-surface="primary" data-preview-padding="0 64">
+        <h3 class="preview-title">{{ plan }}</h3>
+        <p data-if="featured" class="preview-recommended" data-preview-gap="recommendation 4 32">Recommended</p>
+        <p class="preview-price" data-preview-gap="price 4 48">${{ price }} <small>/ {{ period }}</small></p>
+      </div>
+      <div class="preview-section-content preview-pricing-benefits" data-style-surface="secondary" data-preview-padding="benefits-column 0 64">
+        <h4>What’s included</h4>
+        <ul class="preview-benefits" data-lines="benefits" data-preview-gap="benefits 4 40"></ul>
+      </div>
+    </article>
+  </template>
+</module>

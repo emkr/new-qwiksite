@@ -1,0 +1,28 @@
+<module id="announcement" label="Announcement" description="Set a message, publication date, and optional action."
+  styles="heading-font body-font text-color" background-default="#fbf5e9" spacing hide-inactive-spacing="related" column-swap="text-first">
+  <field name="message" label="Message" default="Winter session enrollment is open" alignable></field>
+  <field name="publish" label="Publication date" type="date" default="2027-01-04"></field>
+  <field name="enabled" label="Show action" type="true-false" default="true"></field>
+  <field name="action" label="Action link" type="link" default="https://example.com/sessions">
+    <choice value="https://example.com/sessions" label="Browse sessions"></choice>
+    <choice value="https://example.com/calendar" label="View calendar"></choice>
+    <choice value="https://example.com/contact" label="Contact the studio"></choice>
+  </field>
+  <field name="related" label="Related modules" type="relationship" source="modules"></field>
+  <field name="photo" label="Image" type="image" default="preview-media/studio-throwing.webp"
+    default-title="Ceramicist at the wheel" default-alt="A ceramicist shaping a clay vessel on a pottery wheel"></field>
+  <template>
+    <section class="preview-surface preview-photo-layout preview-announcement" data-preview-layout-gap="columns 0 48">
+      <div class="preview-section-content" data-layout-column="text" data-preview-padding="12 88">
+        <time datetime="{{ publish }}" class="preview-date">{{ publish }}</time>
+        <h3 class="preview-title" data-preview-gap="headline 0 48">{{ message }}</h3>
+        <a data-if="enabled" href="{{ action.url }}" target="{{ action.target }}" class="preview-cta" data-preview-gap="action 8 48">{{ action.title }}</a>
+        <footer data-if="related" class="preview-related" data-preview-gap="related 8 48">
+          <h4>Related modules</h4>
+          <ul class="preview-chips"><li data-each="related">{{ label }}</li></ul>
+        </footer>
+      </div>
+      <img class="preview-photo" data-layout-column="image" data-image="photo">
+    </section>
+  </template>
+</module>

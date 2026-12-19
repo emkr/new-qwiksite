@@ -1,0 +1,17 @@
+{
+  "name": "@qwiksites/modules",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./catalog.js",
+    "./link-url": "./link-url.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node --input-type=module -e \"import { loadCatalog } from './catalog.js'; await loadCatalog();\""
+  },
+  "dependencies": {
+    "parse5": "^8.0.0"
+  }
+}

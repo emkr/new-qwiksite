@@ -1,0 +1,20 @@
+<module id="testimonial" label="Testimonial" description="Edit a quote, attribution, and optional source link."
+  styles="heading-font body-font text-color" background-default="#f4d4c4" spacing>
+  <field name="quote" label="Quote" type="textarea" default="The workshop made it easier to turn a rough concept into something we could share." alignable></field>
+  <field name="person" label="Name" default="Robin Chen"></field>
+  <field name="role" label="Role" default="Ceramics instructor"></field>
+  <field name="source" label="Source URL" type="url" default="https://example.com/story"></field>
+  <field name="show-source" label="Show source link" type="true-false" default="false"></field>
+  <template>
+    <article class="preview-surface preview-quote">
+      <div class="preview-section-content" data-preview-padding="12 88">
+        <blockquote>“{{ quote }}”</blockquote>
+        <footer data-preview-gap="attribution 8 56">
+          <strong>{{ person }}</strong>
+          <p class="preview-secondary" data-preview-gap="role 0 24">{{ role }}</p>
+          <a data-if="show-source" href="{{ source }}" class="preview-link" data-preview-gap="source 4 40">Read the story</a>
+        </footer>
+      </div>
+    </article>
+  </template>
+</module>

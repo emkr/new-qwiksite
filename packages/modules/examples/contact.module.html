@@ -1,0 +1,33 @@
+<module id="contact" label="Contact panel" description="Group contact information and optional opening hours."
+  styles="heading-font body-font text-color" background-default="#18245d" spacing column-swap="text-first">
+  <field name="heading" label="Heading" default="Visit the workshop" alignable></field>
+  <field name="email" label="Email" type="email" default="studio@example.com"></field>
+  <field name="directions" label="Directions URL" type="url" default="https://example.com/directions"></field>
+  <accordion label="Opening hours">
+    <field name="display" label="Show opening hours" type="true-false" default="true"></field>
+    <field-row>
+      <field name="opens" label="Opens" type="time" default="09:00"></field>
+      <field name="closes" label="Closes" type="time" default="17:00"></field>
+    </field-row>
+  </accordion>
+  <field name="photo" label="Image" type="image" default="preview-media/studio-entrance.webp"
+    default-title="Workshop entrance" default-alt="An open blue door at a ceramics workshop"></field>
+  <field name="workshop-photos" label="Workshop photos" type="gallery"></field>
+  <template>
+    <section class="preview-surface preview-photo-layout preview-contact" data-preview-layout-gap="columns 0 48">
+      <div class="preview-section-content" data-layout-column="text" data-preview-padding="12 88">
+        <h3 class="preview-title">{{ heading }}</h3>
+        <div class="preview-contact-links" data-preview-gap="links 4 40">
+          <a href="mailto:{{ email }}" class="preview-link">{{ email }}</a>
+          <a href="{{ directions }}" class="preview-link">Get directions</a>
+        </div>
+        <dl data-if="display" class="preview-meta" data-preview-gap="hours 8 48">
+          <div><dt>Opening hours</dt><dd><time datetime="{{ opens }}">{{ opens }}</time> to <time datetime="{{ closes }}">{{ closes }}</time></dd></div>
+        </dl>
+        <div class="preview-gallery" data-gallery="workshop-photos" data-if="workshop-photos"
+          data-preview-gap="workshop-photos 8 48" aria-label="Workshop photos"></div>
+      </div>
+      <img class="preview-photo" data-layout-column="image" data-image="photo">
+    </section>
+  </template>
+</module>

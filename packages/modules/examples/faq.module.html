@@ -1,0 +1,25 @@
+<module id="faq" label="FAQ" description="Build a question list with repeatable rows and expandable answers."
+  styles="heading-font body-font text-color" background-default="#fbf5e9" spacing>
+  <field name="title" label="Section title" default="Frequently asked questions" alignable></field>
+  <field name="intro" type="textarea" label="Introduction" default="Good things to know before you visit." alignable></field>
+  <repeater name="questions" label="Questions" row-title="question" reorderable>
+    <field name="question" label="Question" default="Do I need a reservation?"></field>
+    <field name="answer" type="textarea" label="Answer" default="Walk-ins are welcome whenever space is available." alignable></field>
+  </repeater>
+  <template>
+    <section class="preview-surface preview-split preview-faq" data-preview-layout-gap="columns 8 64">
+      <header class="preview-section-content" data-preview-padding="12 88">
+        <h3 class="preview-title">{{ title }}</h3>
+        <div class="preview-lede" data-preview-gap="introduction 4 40">{{ intro }}</div>
+      </header>
+      <div data-if="questions" class="preview-section-content" data-preview-padding="answers-column 12 88">
+        <div class="preview-faq-list" data-preview-layout-gap="questions 0 32">
+          <details data-each="questions" class="preview-faq-item">
+            <summary>{{ question }}</summary>
+            <div class="preview-faq-answer">{{ answer }}</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </template>
+</module>
