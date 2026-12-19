@@ -27,6 +27,11 @@ Use declarative `.module.html` definitions as the source for each module's field
 
 Create `packages/modules/templates/<id>/<id>.module.html` and use a unique module ID and stable field names. Add any module-specific CSS in the same directory. The builder automatically discovers the catalog entry and imports CSS from module subdirectories. For supported fields, layout, and markup, see [requirements.md](../../requirements.md). Keep example-only definitions under `packages/modules/examples`.
 
+Build one module at a time. Define its fields and preview bindings, then decide where editors can control spacing and appearance:
+
+- Use `data-preview-padding` for container padding, `data-preview-gap` for space above an element, and `data-preview-layout-gap` for space between items in a layout. Define ranges and unique spacing keys. Use `desktop-spacing`, `tablet-spacing`, and `mobile-spacing` to supply device-specific defaults where needed.
+- Define whole-module presets with `<modulestyle>` and a default preset where applicable. For individual elements that need editable styles, declare the relevant fields or settings and bind them to the corresponding preview elements. Hero's arrow and dot styles show how to expose element-level options with `button-group` settings.
+
 [Hero](../../packages/modules/templates/hero/hero.module.html) demonstrates the contract. Its `slides` repeater defines editable rows with text, an image, a link, and colors. The preview expands those rows with `data-each="slides"`. The carousel markers connect the resulting DOM to the shared carousel code, and the module style and settings supply presentation and navigation options.
 
 Module definitions and saved values can evolve independently as long as the builder can map IDs and field names. Review existing workspace compatibility before renaming either. Extend the compiler and browser renderer together when a module needs a new field type or preview behavior. Run `npm test` from the root to check compilation and Vite routing.

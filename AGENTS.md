@@ -17,6 +17,13 @@ QwikSites is an npm workspaces monorepo with Turborepo for task orchestration. I
 - Keep definitions in source and instance edits in the workspace API. The builder restores saved instances by module ID. Preserve IDs and field names when editing existing definitions, or handle saved data explicitly when changing them.
 - Use [Hero](packages/modules/templates/hero/hero.module.html) as the reference for repeaters, presets, and carousel preview markup. See [ADR 0001](docs/adr/0001-module-catalog-and-builder.md) for the catalog contract, runtime flow, and persistence boundaries.
 
+### Creating a module
+
+1. Work on one module at a time. Create its template and preview markup.
+2. Define its editable fields, including types, defaults, and groups or repeaters where needed. Bind those fields in the preview.
+3. Identify which containers have editable padding and which elements or layouts have editable gaps. Define their spacing keys, ranges, and desktop, tablet, and mobile defaults where needed.
+4. Define the module-wide presets and the style options for individual elements. Set the defaults and connect each editable option to its preview target.
+
 ## Font Awesome
 
 The builder installs Font Awesome Pro icons from the private npm registry. Put the package token on a single line in the ignored root file `.fontawesome-token`, with file permissions set to `600`. Compose passes it to npm as a build secret. To verify a replacement token against the registry, run `docker compose build --no-cache module-builder`, then `docker compose up -d`.
